@@ -1,6 +1,6 @@
 import {neon} from '@neondatabase/serverless';
 import crypto from 'node:crypto';
-const sql=neon(process.env.DATABASE_URL||'postgres://invalid');
+const sql=(...a)=>neon(process.env.DATABASE_URL)(...a);
 const NM=/^[A-Za-z0-9_.-]{3,16}$/,K=['bal','wag','rb','vc','dep','ws','cl','cur','lite','vol','fav'],EVK=['deposit','withdraw','rakeback','drop','convert'];
 const pb=(p,s)=>new Promise((ok,no)=>crypto.pbkdf2(p,Buffer.from(s,'hex'),150000,32,'sha256',(e,k)=>e?no(e):ok(k.toString('hex'))));
 const eq=(a,b)=>{const x=Buffer.from(a),y=Buffer.from(b);return x.length===y.length&&crypto.timingSafeEqual(x,y)};
